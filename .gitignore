@@ -1,0 +1,25 @@
+# Render/preview raster artifacts (regenerated from poster.html, not source)
+rev*.png
+preview*.png
+*crop*.png
+v2*.png
+tiny*.png
+chk*.png
+hdr*.png
+ft*.png
+thx*.png
+exsec*.png
+exB*.png
+cg*.png
+colA*.png
+avc*.png
+av*.png
+cA*.png
+cB*.png
+
+# Node
+node_modules/
+package-lock.json
+
+# OS
+.DS_Store

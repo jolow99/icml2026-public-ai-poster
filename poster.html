@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  /* ===== ICML 2026 Poster : 48in (W) x 36in (H) landscape =====
+     RED #DC3B43 + GREEN #3A7F72 as graphic elements only; white ground;
+     ALL text black or white; GOLD #E0A106 is the only text highlight.
+     Top-aligned columns with generous even spacing (no centering).
+     Top-level bullets carry a green square; nested sub-points are
+     indented further and unmarked. No em dashes; no section numbers. */
+  @page { size: 1210mm 910mm; margin: 0; }
+
+  :root{
+    --red:#DC3B43;
+    --red-dk:#b22d34;
+    --red-tint:#fbecec;
+    --green:#3A7F72;
+    --gold:#E0A106;
+    --ink:#141414;
+    --body:#242424;
+    --bg:#fdfdfd;
+    --panel:#ffffff;
+    --line:#e2e2e2;
+  }
+
+  *{ box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  html,body{ margin:0; padding:0; }
+
+  body{
+    width:1210mm; height:910mm;
+    background:var(--bg);
+    color:var(--body);
+    font-family:Helvetica, Arial, sans-serif;
+    font-size:26pt; line-height:1.32;
+    display:flex; flex-direction:column;
+  }
+  strong{ color:var(--ink); font-weight:700; }
+  em{ font-style:normal; color:var(--ink); font-weight:700; }
+
+  /* ---------- Header ---------- */
+  header{
+    background:var(--red); color:#fff;
+    padding:0.5in 0.85in 0.48in 0.85in;
+    border-bottom:0.09in solid var(--green);
+  }
+  h1{ margin:0 0 0.16in 0; font-size:82pt; line-height:1.0; font-weight:800; letter-spacing:-0.015em; }
+  .authors{ font-size:29pt; font-weight:600; color:#fff; margin:0; }
+  .meta{ font-size:22pt; color:rgba(255,255,255,.88); margin:0.12in 0 0 0; font-weight:400; }
+
+  /* ---------- Main: 3 top-aligned columns ---------- */
+  .main{
+    flex:1 1 auto;
+    display:grid;
+    grid-template-columns:1fr 1fr 1.12fr;
+    gap:0.5in;
+    align-items:start;            /* top-aligned, content-sized */
+    padding:0.5in 0.85in 0.4in 0.85in;
+    min-height:0;
+  }
+  .stack{ display:flex; flex-direction:column; gap:0.55in; }
+
+  .panel{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-top:0.08in solid var(--red);
+    border-radius:0.11in;
+    padding:0.4in 0.44in;
+  }
+
+  h2{
+    margin:0 0 0.26in 0;
+    font-size:38pt; font-weight:800; color:var(--ink);
+    line-height:1.02;
+    display:flex; align-items:flex-start; gap:0.2in;
+  }
+  h2 .tick{ flex:0 0 auto; width:0.26in; align-self:stretch; min-height:0.7in; background:var(--red); border-radius:0.05in; }
+
+  p{ margin:0 0 0.2in 0; }
+  p:last-child{ margin-bottom:0; }
+
+  /* ---- standard green bullet (top level) + indented sub-point ---- */
+  .blocks{ display:flex; flex-direction:column; gap:0.5in; }   /* generous even gaps */
+  .cg{ display:flex; flex-direction:column; gap:0.2in; }
+  .cglabel{ font-size:23pt; font-weight:800; color:var(--ink); margin:0; }
+
+  .l1{ position:relative; padding-left:0.5in; font-size:21pt; line-height:1.25; color:var(--ink); }
+  .l1::before{ content:""; position:absolute; left:0; top:0.1in; width:0.2in; height:0.2in; background:var(--green); border-radius:0.03in; }
+  .l1 .ld{ font-weight:800; color:var(--ink); }
+  .sp{ padding-left:0; font-size:20pt; line-height:1.25; color:var(--body); margin-top:0.07in; }   /* flush-left sub-point, no marker */
+
+  /* thesis hero */
+  .thesis{ background:var(--red); color:#fff; border:none; border-radius:0.11in; padding:0.52in 0.5in; }
+  .thesis .kicker{ font-size:24pt; text-transform:uppercase; letter-spacing:.09em; font-weight:800; color:rgba(255,255,255,.85); margin:0 0 0.2in 0; }
+  .thesis .big{ font-size:38pt; line-height:1.2; font-weight:700; margin:0; color:#fff; }
+  .thesis .big .key{ color:#fff; font-weight:800; border-bottom:0.08in solid var(--gold); padding-bottom:0.03in; }
+
+  /* principles (top-aligned, generous even gaps) */
+  .principles{ display:flex; flex-direction:column; gap:0.28in; }
+  .principle{ padding-left:0.5in; position:relative; }
+  .principle::before{ content:""; position:absolute; left:0; top:0.11in; width:0.2in; height:0.2in; background:var(--green); border-radius:0.03in; }
+  .principle .pt{ font-size:26pt; font-weight:800; color:var(--ink); }
+  .principle .pd{ font-size:23.5pt; color:var(--body); line-height:1.26; }
+
+  /* alternative views (top-aligned, even spacing) */
+  .av{ display:flex; flex-direction:column; }
+  .views{ display:flex; flex-direction:column; margin-top:0.22in; }
+  .view .obj{ font-weight:800; color:var(--ink); font-size:24pt; line-height:1.16; display:block; margin-bottom:0.14in; padding-left:0.66in; position:relative; }
+  .view .obj .n{ position:absolute; left:0; top:-0.02in; background:var(--red); color:#fff; width:0.5in; height:0.5in; border-radius:0.07in; font-size:24pt; display:flex; align-items:center; justify-content:center; }
+  .view .resp{ font-size:20.5pt; line-height:1.28; color:var(--body); padding-left:0.66in; }
+  .view .resp .lead{ color:var(--ink); font-weight:800; }
+  .view + .view{ margin-top:0.4in; padding-top:0.4in; border-top:1px solid var(--line); }
+
+  /* ---------- Conclusion bar (full width, bottom) ---------- */
+  .cbar{ flex:0 0 auto; display:flex; gap:0.5in; margin:0 0.85in 0.55in 0.85in; }
+  .concl{ flex:1 1 auto; background:var(--ink); color:#fff; border:none; border-top:0.08in solid var(--green); border-radius:0.11in; padding:0.42in 0.5in; display:flex; flex-direction:column; justify-content:center; }
+  .concl h2{ color:#fff; margin-bottom:0.18in; }
+  .concl h2 .tick{ background:var(--green); }
+  .concl p{ font-size:30pt; line-height:1.26; font-weight:600; color:#fff; }
+  .concl p .hl{ color:var(--gold); font-weight:800; }
+  .qr{ flex:0 0 auto; width:5.0in; background:#ffffff; border:1px solid #000000; border-top:0.08in solid #000000; border-radius:0.11in; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0.3in; }
+  .qr img{ width:2.7in; height:2.7in; background:#fff; padding:0.1in; border-radius:0.06in; display:block; }
+  .qr .cap{ font-size:20pt; color:#000000; margin-top:0.16in; text-align:center; font-weight:700; line-height:1.2; }
+</style>
+</head>
+<body>
+
+  <header>
+    <h1>Position: If open source is to win, it must go public</h1>
+    <p class="authors">Joshua Tan&nbsp;&middot; Nicholas Vincent&nbsp;&middot; Katherine Elkins&nbsp;&middot; Magnus Sahlgren&nbsp;&middot; Joseph Low&nbsp;&middot; David Pham&nbsp;&middot; Sampo Pyysalo&nbsp;&middot; Jenia Jitsev</p>
+  </header>
+
+  <div class="main">
+
+    <!-- COLUMN A -->
+    <div class="stack">
+      <div class="panel">
+        <h2><span class="tick"></span>The problem</h2>
+        <p>Openness has long counterbalanced concentrated control in computing. But that compromise between community and commerce <strong>is breaking down for the largest foundation models.</strong></p>
+        <p style="margin-bottom:0;">Once trained, open weights are <strong>inert</strong>. Without inference, fine-tuning, localization, tooling, and interfaces they stay unusable to all but a small elite with the capital, compute, and engineering to deploy them.</p>
+      </div>
+
+      <div class="panel">
+        <h2><span class="tick"></span>Open source has delivered</h2>
+        <p style="margin-bottom:0;">The ML community made open source a norm (PyTorch, HF Transformers, OpenCLIP) and built strong community models: EleutherAI's <strong>Pile &amp; Pythia</strong>, LAION's datasets, <strong>CLIP / CLAP</strong>, <strong>BLOOM</strong>, <strong>OLMo</strong>. At release, several <strong>matched or outperformed closed frontier-lab models.</strong></p>
+      </div>
+
+      <div class="panel">
+        <h2><span class="tick"></span>Challenges for open source AI</h2>
+        <div class="blocks">
+          <div class="cg">
+            <p class="cglabel">Resource challenges</p>
+            <div class="l1"><span class="ld">Pretraining requires capital and scale:</span> thousands of GPUs, heavy energy, web-scale data</div>
+            <div class="l1"><span class="ld">Post-training depends on private data and feedback loops:</span> alignment &amp; RLHF data stay siloed</div>
+            <div class="l1"><span class="ld">Inference isn't cheap:</span> ongoing GPU access and orchestration; usage data hard to share</div>
+          </div>
+          <div class="cg">
+            <p class="cglabel">Licensing challenges</p>
+            <div class="l1"><span class="ld">Sharing data is risky and high-friction:</span> unclear copyright and jurisdictional uncertainty</div>
+            <div class="l1"><span class="ld">Licensing is ambiguous or fragile:</span> &ldquo;open&rdquo; often means open-weight; terms can be restrictive/revocable</div>
+            <div class="l1"><span class="ld">Transparency is partial and inconsistent:</span> weights alone aren't auditable or reproducible</div>
+          </div>
+          <div class="cg">
+            <p class="cglabel">Governance challenges</p>
+            <div class="l1"><span class="ld">Open does not mean safe:</span> released models are often research artifacts lacking sustained safety work</div>
+            <div class="l1"><span class="ld">Closed-source co-optation:</span> community contributions can flow into private ownership</div>
+            <div class="l1"><span class="ld">Access without accountability:</span> when users don't pay, they become the product (paying with data)</div>
+            <div class="l1"><span class="ld">Expanding gaps:</span> the divide between &ldquo;available weights&rdquo; and &ldquo;usable&rdquo; systems keeps widening</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN B -->
+    <div class="stack">
+      <div class="thesis">
+        <p class="kicker">Our position</p>
+        <p class="big">Open source AI, as practiced today, will not by itself democratize access. It must be nested within <span class="key">public AI</span>: infrastructure and institutions that keep models accessible, sustainable, and governed in the public interest.</p>
+      </div>
+
+      <div class="panel">
+        <h2 style="font-size:32pt;"><span class="tick"></span>The four principles of public AI</h2>
+        <div class="principles">
+          <div class="principle"><div class="pt">Public Support</div><div class="pd">Public funding &amp; infrastructure for inference, deployment, post-training, and data, not just pre-training.</div></div>
+          <div class="principle"><div class="pt">Public Access</div><div class="pd">Everyone, including Global South researchers and local communities, can build, adapt, and use competitive models.</div></div>
+          <div class="principle"><div class="pt">Public Accountability</div><div class="pd">Public-interest institutions (governments, national labs, universities, nonprofits) provision and maintain models.</div></div>
+          <div class="principle"><div class="pt">Private Commitments</div><div class="pd">Private actors commit to openness, safety, and community control.</div></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2><span class="tick"></span>Examples of Public AI</h2>
+        <p style="margin-bottom:0.3in;"><strong>Not a theoretical aspiration.</strong> It is already emerging:</p>
+        <div class="blocks">
+          <div><div class="l1"><span class="ld">Creating New Foundation Models</span></div><div class="sp">BLOOM (BigScience) on France's Jean Zay; LAION's OpenCLIP &amp; CLAP and EleutherAI's Pile, GPT-NeoX &amp; Pythia on public supercomputers (JUWELS, Summit); plus European multilingual efforts such as OpenEuroLLM, EuroLLM and Teuken on EuroHPC machines (LUMI, JUPITER, MareNostrum5).</div></div>
+          <div><div class="l1"><span class="ld">Subsidizing Inference for Public Access</span></div><div class="sp">The Public AI Inference Utility (primary deployer for Switzerland's Apertus) and the National Deep Inference Fabric (NDIF) pool compute and close the &ldquo;activation gap&rdquo; between released weights and usable systems.</div></div>
+          <div><div class="l1"><span class="ld">Auditing Standards and Benchmarks</span></div><div class="sp">AVERI's &ldquo;AI Assurance Levels&rdquo; and SEA-HELM (with AI Singapore) set public, independent auditing and multilingual evaluation standards.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLUMN C: Alternative views -->
+    <div class="stack">
+      <div class="panel av">
+        <h2><span class="tick"></span>Alternative views</h2>
+        <div class="views">
+          <div class="view">
+            <span class="obj"><span class="n">1</span>&ldquo;The market is working. Let OpenAI &amp; Meta lead.&rdquo;</span>
+            <span class="resp">OpenAI, Meta, Mistral and DeepSeek already ship frontier-grade models cheaply or free, with polished UX and rapidly falling costs. <span class="lead">But access is not governance, and it is not sovereignty.</span> These systems stay opaque and subject to unilateral revocation: LLaMA&nbsp;4 is reportedly the last of its line as Meta moves to closed weights, and Alibaba pulled the free Qwen Code tier in 2026. Using a chatbot today doesn&rsquo;t guarantee trustworthy, auditable systems tomorrow. Public AI ensures durable, accountable systems aligned with public needs, such as the U.S. NDIF and Sweden&rsquo;s GPT-SW3, built to fix ChatGPT&rsquo;s poor Scandinavian-language performance.</span>
+          </div>
+          <div class="view">
+            <span class="obj"><span class="n">2</span>&ldquo;Open source will win eventually. Just be patient.&rdquo;</span>
+            <span class="resp">Strong weight releases, open fine-tuning libraries and model-merging suggest community innovation will out-compete closed models in time. <span class="lead">Progress has been remarkable, yet most of the strongest open models were pre-trained by well-capitalized firms.</span> LLaMA&nbsp;3.1-8B sees ~6M monthly downloads, versus ~900k for EleutherAI&rsquo;s Pythia and ~170k for OLMo. The exceptions that prove the rule, LAION&rsquo;s CLAP (~14M/month) and OpenCLIP (&gt;60M all-time), were themselves <strong>backed by public infrastructure.</strong> Public investment is &ldquo;very unlikely to hurt and may prove critical to future sustainability and competitiveness.&rdquo;</span>
+          </div>
+          <div class="view">
+            <span class="obj"><span class="n">3</span>&ldquo;OSS + hosting already works.&rdquo;</span>
+            <span class="resp">Models are hosted on Hugging Face, Replicate and OpenRouter, inference is affordable, and products are emerging, so why add bureaucracy? <span class="lead">Like View&nbsp;1, this confuses current availability with long-term stability.</span> Most deployments rely on ephemeral commercial hosting or revocable terms; the fragility is exemplified by the LLaMA license and the risk of unilateral pullback by firms like Meta. Public AI doesn&rsquo;t replace this ecosystem but <strong>underwrites</strong> it, as U.S. national labs do for EleutherAI&rsquo;s GPT-NeoX, France&rsquo;s CNRS did for BLOOM on the Jean Zay supercomputer, and the J&uuml;lich Supercomputing Centre did for LAION&rsquo;s OpenCLIP.</span>
+          </div>
+          <div class="view">
+            <span class="obj"><span class="n">4</span>&ldquo;Regulation is a better tool than public investment.&rdquo;</span>
+            <span class="resp">Governments could shape AI through law alone: transparency rules, safety standards, the EU AI Act, GPU export controls. <span class="lead">But regulation is essential, not sufficient.</span> It can curb harmful behaviour but does little to guarantee access, usability, or equitable participation. Public AI is <strong>proactive</strong>: it builds capabilities and institutions that embody public values from the outset, complementing regulation by demonstrating and institutionalizing best practice. Canada&rsquo;s SCALE AI funds both regulatory and capability-building work, providing shared data and training infrastructure.</span>
+          </div>
+          <div class="view">
+            <span class="obj"><span class="n">5</span>&ldquo;Public AI will be inefficient &amp; capture-prone.&rdquo;</span>
+            <span class="resp">There is a long history of slow, mismanaged public-sector tech, vulnerable to capture and unable to attract talent. <span class="lead">A valid concern, yet well-governed public institutions have delivered extraordinary advances,</span> from GPS to the internet to the Hubble Space Telescope. The point isn&rsquo;t to divert funds, but to structure the public money <strong>already spent on AI</strong> (e.g. procurement) to serve the public interest. &ldquo;Airbus for AI&rdquo; envisions a hybrid, multilateral network of national entities run as public utilities, and ERC, CERN and W3C show such institutions can be designed to resist capture and reward quality.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Conclusion bar (full width) -->
+  <div class="cbar">
+    <div class="concl">
+      <h2><span class="tick"></span>Conclusion</h2>
+      <p>Don&rsquo;t conflate open source with public good. Open source AI should be nested within public infrastructure that activates, sustains, and distributes it. <span class="hl">If open source is to win, it must go public.</span></p>
+    </div>
+    <div class="qr">
+      <img src="qr.png" alt="QR code linking to the paper">
+      <div class="cap">Read the paper<br>arxiv.org/abs/2507.09296</div>
+    </div>
+  </div>
+
+</body>
+</html>
